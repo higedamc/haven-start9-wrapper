@@ -177,6 +177,22 @@ export const getConfig: T.ExpectedExports.getConfig = compat.getConfig({
     "range": "[128,4096]",
     "integral": true,
   },
+  "enable-marmot-mip00": {
+    "type": "boolean",
+    "name": "Enable Marmot MIP-00 Compatibility",
+    "description": "Allow MIP-00 KeyPackage events (kinds 10051, 30443, 443) on compatible relay paths for Amethyst and Marmot interoperability.",
+    "nullable": false,
+    "default": true,
+  },
+  "marmot-mip00-max-event-size": {
+    "type": "number",
+    "name": "Marmot MIP-00 Max Event Size (KB)",
+    "description": "Maximum event size for MIP-00 KeyPackage and relay list events. Applied defensively even when other kind-specific limits are off.",
+    "nullable": false,
+    "default": 256,
+    "range": "[64,2048]",
+    "integral": true,
+  },
   "import-enabled": {
     "type": "boolean",
     "name": "Enable Note Import",

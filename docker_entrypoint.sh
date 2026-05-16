@@ -127,6 +127,10 @@ CHAT_RELAY_MAX_LONG_FORM_SIZE=${MAX_LONG_FORM_CONTENT_SIZE:-1048576}
 OUTBOX_RELAY_MAX_LONG_FORM_SIZE=${MAX_LONG_FORM_CONTENT_SIZE:-1048576}
 INBOX_RELAY_MAX_LONG_FORM_SIZE=${MAX_LONG_FORM_CONTENT_SIZE:-1048576}
 
+# Marmot MIP-00 Compatibility
+HAVEN_ENABLE_MARMOT_MIP00=${ENABLE_MARMOT_MIP00:-true}
+HAVEN_MARMOT_MIP00_MAX_EVENT_SIZE=${MARMOT_MIP00_MAX_EVENT_SIZE:-262144}
+
 # Import Settings
 IMPORT_START_DATE=${IMPORT_START_DATE:-}
 IMPORT_OWNER_NOTES_FETCH_TIMEOUT_SECONDS=${IMPORT_OWNER_NOTES_TIMEOUT:-30}
@@ -611,6 +615,11 @@ main() {
         export ENABLE_KIND_SPECIFIC_LIMITS=$(yq e '.enable-kind-specific-limits // "true"' /data/start9/config.yaml)
         LONG_FORM_MAX_KB=$(yq e '.max-long-form-content-size // "1024"' /data/start9/config.yaml)
         export MAX_LONG_FORM_CONTENT_SIZE=$((LONG_FORM_MAX_KB * 1024))
+
+        # Marmot MIP-00 compatibility settings
+        export ENABLE_MARMOT_MIP00=$(yq e '.enable-marmot-mip00 // "true"' /data/start9/config.yaml)
+        MARMOT_MAX_KB=$(yq e '.marmot-mip00-max-event-size // "256"' /data/start9/config.yaml)
+        export MARMOT_MIP00_MAX_EVENT_SIZE=$((MARMOT_MAX_KB * 1024))
         
         export IMPORT_START_DATE=$(yq e '.import-start-date // ""' /data/start9/config.yaml)
         export IMPORT_SEED_RELAYS=$(yq e '.import-seed-relays // ""' /data/start9/config.yaml)

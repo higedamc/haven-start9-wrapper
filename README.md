@@ -47,6 +47,13 @@ See: [Database Dashboard Documentation](docs/database-dashboard.md)
 - SHA-256 based content addressing
 - Integrated with your Nostr identity
 
+### Marmot MIP-00 Compatibility
+- Supports `kind:10051` (KeyPackage relay list), `kind:30443` (current KeyPackage), and `kind:443` (legacy KeyPackage)
+- Compatibility-first behavior for mixed Marmot clients (latest + legacy migration window)
+- Chat and groups relay policy can accept MIP-00 kinds when enabled
+- Dedicated size limit for MIP-00 events (default: 256KB) to reduce payload abuse risk
+- Blastr excludes MIP-00 kinds by default to avoid leaking KeyPackage-related events to external relays
+
 ### 🚧 Upcoming Features (v1.3.0)
 - **☁️ Cloud Backups**: Automatic database backups to S3-compatible storage (Coming in v1.3.0)
 
@@ -110,6 +117,7 @@ For most personal relay use cases, the privacy benefits far outweigh these minor
 ## Documentation
 
 - [📚 Documentation Index](docs/START9-INDEX.md)
+- [Marmot MIP-00 Compatibility](docs/marmot-mip00-compatibility.md)
 - [📊 Database Dashboard](docs/database-dashboard.md) ⭐ **NEW**
 - [🧪 Dashboard Testing Guide](docs/dashboard-testing-guide.md)
 - [📋 Implementation Plan](docs/start9-packaging-plan.md)
